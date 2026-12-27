@@ -16,6 +16,7 @@ Time tracked task-by-task in a live tracker. Times are estimated from session ti
 | Nov 9, 2026 (part 3) | 45m | **11h 29m** |
 | Nov 13, 2026 | 1h 06m | **12h 35m** |
 | Nov 18, 2026 | 54m | **13h 29m** |
+| Dec 26, 2026 | 15m | **13h 44m** |
 ---
 
 ## Oct 22, 2026 — Planning and client guide (36m)
@@ -109,3 +110,11 @@ Time tracked task-by-task in a live tracker. Times are estimated from session ti
 - Nov 23: the bot sent the December review email on its own
 - The client approved, and the row was set to Approved
 - Dec 1: the bot posted "Gift of Gorgeous" to her Facebook Page automatically, with no manual run
+
+## Dec 26, 2026 — Fix: review email skipped 🔧
+- Dec 23: the run showed "Success" but sent no review email for the January flier (the row was Pending with a 01/01/27 post date, so the data was correct)
+- Cause: the Pending filter used `addDays(now; 8)`, which from Dec 23 only reaches Dec 31, one day short of Jan 1 (November worked only because it has 30 days)
+- Fix: changed the filter to `addDays(now; 10)`, which reaches the 1st of every month from the 23rd
+- Ran it once manually: the email sent, the row moved to In Review, and the client approved the flier for the Jan 1 post
+- Lesson: a "Success" run can still skip everything, so check History for "did not pass through the filter" and test date windows against 31-day months
+- Time: ~15 min
